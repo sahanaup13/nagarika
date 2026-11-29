@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nagarika</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Noto+Sans+Kannada:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#report" aria-label="Nagarika home">
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#F7BE00"/><path d="M16 5.5a7.5 7.5 0 0 0-7.5 7.5c0 5.4 7.5 13.5 7.5 13.5s7.5-8.1 7.5-13.5A7.5 7.5 0 0 0 16 5.5z" fill="#0A2540"/><circle cx="16" cy="13" r="2.8" fill="#F7BE00"/></svg>
+      <b>Nagarika</b><small lang="kn">ನಾಗರಿಕ</small>
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#report" data-view="report">Report</a>
+      <a href="#track" data-view="track">Track</a>
+      <a href="#board" data-view="board">Public board <span class="badge" id="badge">0</span></a>
+      <a href="#officer" data-view="officer">Officer desk</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Public grievance desk</p>
+    <h1>Report a civic issue in under a minute</h1>
+    <p>Potholes, dead streetlights, blocked drains. File a complaint, follow it through every stage, and see how each ward is doing.</p>
+    <div class="hero-stats" id="hs" aria-label="Live summary"></div>
+  </div>
+  <div class="road" aria-hidden="true"></div>
+</section>
+
+<main id="main" class="wrap">
+
+  <!-- REPORT -->
+  <section id="v-report" class="view">
+    <div class="split">
+      <div>
+        <div class="card pad lift">
+          <div class="section-head"><h2>File a complaint</h2><span class="hint">Takes about a minute</span></div>
+
+          <div id="done" class="done" hidden></div>
+
+          <form id="reportForm" novalidate>
+            <div class="field" role="group" aria-labelledby="lg1">
+              <div class="step-label" id="lg1"><span class="n">1</span>What is the problem?</div>
+              <div class="chips" id="catChips"></div>
+              <p class="err" id="e-cat" role="alert"></p>
+            </div>
+            <div class="field">
+              <label class="l" for="f-title">Short title</label>
+              <input type="text" id="f-title" maxlength="80" placeholder="e.g. Deep pothole in front of the bus stand" autocomplete="off">
+              <p class="err" id="e-title" role="alert"></p>
+              <label class="l" for="f-desc">What should the crew know?</label>
+              <textarea id="f-desc" maxlength="500" placeholder="Size, how long it has been there, anything dangerous nearby."></textarea>
+              <div class="count" id="descCount" aria-hidden="true">0 / 500</div>
+              <p class="err" id="e-desc" role="alert"></p>
+            </div>
+
+            <div class="field" role="group" aria-labelledby="lg2">
+              <div class="step-label" id="lg2"><span class="n">2</span>Where is it?</div>
+              <div class="two">
+                <div class="field" style="margin:0"><label class="l" for="f-ward">Ward</label><select id="f-ward"></select></div>
+                <div class="field" style="margin:0"><label class="l" for="f-landmark">Landmark or street</label><input type="text" id="f-landmark" maxlength="80" placeholder="Opposite the temple tank" autocomplete="off"></div>
+              </div>
+              <p class="err" id="e-ward" role="alert"></p>
+            </div>
+
+            <div class="field" role="group" aria-labelledby="lg3">
+              <div class="step-label" id="lg3"><span class="n">3</span>How urgent is it?</div>
+              <div class="segs" id="urgSegs"></div>
+            </div>
+
+            <div class="field" role="group" aria-labelledby="lg4">
+              <div class="step-label" id="lg4"><span class="n">4</span>Photo <span class="muted" style="font-weight:400">(optional)</span></div>
+              <div id="photoBox"></div>
+              <p class="err" id="e-photo" role="alert"></p>
+            </div>
+
+            <div class="field" role="group" aria-labelledby="lg5">
+              <div class="step-label" id="lg5"><span class="n">5</span>About you <span class="muted" style="font-weight:400">(optional)</span></div>
+              <label class="l" for="f-name">Your name, shown on the public board. Leave blank to stay anonymous.</label>
+              <input type="text" id="f-name" maxlength="40" autocomplete="name">
+            </div>
+
+            <div id="similar" class="similar" hidden></div>
+            <div id="route" class="route"></div>
+
+            <div class="form-foot">
+              <button class="btn" type="submit">Submit complaint</button>
+              <span class="hint">You get an ID right away to track progress.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <aside class="stack">
+        <div class="card pad">
+          <h3>What happens next</h3>
+          <ol class="flow">
+            <li><b>Received</b><span>You get a complaint ID straight away.</span></li>
+            <li><b>Verified</b><span>A ward officer checks the report, usually within a day.</span></li>
+            <li><b>In progress</b><span>The department assigns a crew and logs updates.</span></li>
+            <li><b>Resolved</b><span>The fix is recorded with a closing note you can read.</span></li>
+          </ol>
+        </div>
+        <div class="card pad">
+          <h3>Target fix times</h3>
+          <p class="hint" style="margin-top:4px">Counted from the day you file, in days.</p>
+          <div class="tbl"><table><thead><tr><th>Issue</th><th>Normal</th><th>Safety risk</th></tr></thead><tbody id="slaTable"></tbody></table></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TRACK -->
+  <section id="v-track" class="view" hidden>
+    <div class="section-head"><h2>Track a complaint</h2><span class="hint">Every update is logged with a time and a note.</span></div>
+    <form id="trackForm" class="card pad find" novalidate>
+      <label class="l" for="t-id">Complaint ID</label>
+      <div class="row">
+        <input type="search" id="t-id" placeholder="NGR-2026-0005" autocomplete="off" spellcheck="false">
+        <button class="btn" type="submit">Find</button>
+      </div>
+      <div class="quick" id="quick"></div>
+    </form>
+    <div id="trackOut"></div>
+  </section>
+
+  <!-- BOARD -->
+  <section id="v-board" class="view" hidden>
+    <div class="section-head"><h2>Public board</h2><span class="hint">Every complaint is visible, so progress is visible.</span></div>
+    <div class="charts">
+      <div class="card pad"><h3>By issue type</h3><div class="bars" id="chartCat"></div></div>
+      <div class="card pad"><h3>By ward</h3><div class="bars" id="chartWard"></div></div>
+    </div>
+    <div class="legend"><span><i style="background:var(--brand)"></i>Open</span><span><i style="background:var(--ok)"></i>Closed</span></div>
+    <div class="filters">
+      <label class="sr" for="b-q">Search complaints</label>
+      <input type="search" id="b-q" placeholder="Search by title, ID, ward or landmark" autocomplete="off">
+      <div class="f-row">
+        <div><label class="sr" for="b-cat">Issue type</label><select id="b-cat"></select></div>
+        <div><label class="sr" for="b-ward">Ward</label><select id="b-ward"></select></div>
+        <div><label class="sr" for="b-status">Status</label><select id="b-status"></select></div>
+        <div><label class="sr" for="b-sort">Sort</label><select id="b-sort">
+          <option value="new">Newest first</option>
+          <option value="support">Most supported</option>
+          <option value="old">Oldest open first</option>
+          <option value="prio">Highest priority</option>
+        </select></div>
+      </div>
+    </div>
+    <p class="count-line" id="count"></p>
+    <div class="issues" id="issues"></div>
+  </section>
+
+  <!-- OFFICER -->
+  <section id="v-officer" class="view" hidden>
+    <div class="section-head"><h2>Officer desk</h2><span class="hint">Demo mode, no sign-in. Updates appear on the public board and the tracking page.</span></div>
+    <div class="dept-row" id="deptRow"></div>
+    <div class="filters">
+      <div class="f-row three">
+        <div><label class="sr" for="o-status">Status</label><select id="o-status"></select></div>
+        <div><label class="sr" for="o-ward">Ward</label><select id="o-ward"></select></div>
+      </div>
+    </div>
+    <p class="count-line" id="oCount"></p>
+    <div class="work-list" id="work"></div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Community project prototype: Public Grievance and Civic Issue Reporting System. Complaints you file stay in this browser. Items tagged Sample are placeholders for the demo.</p>
+  <button class="btn ghost sm" id="reset" type="button">Reset demo data</button>
+</footer>
+
+<div class="toast" aria-live="polite"><span id="toastMsg" hidden></span></div>
+
+<script src="script.js"></script>
+</body>
+</html>
