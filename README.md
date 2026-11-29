@@ -1,220 +1,560 @@
-Nagarika (ನಾಗರಿಕ)
+# 🏙️ Nagarika – Smart Civic Issue Reporting & Grievance Management System
 
-Public Grievance and Civic Issue Reporting System
+**Making cities better through transparent citizen participation.**
 
-A web app where citizens report civic problems (potholes, dead streetlights, blocked drains, garbage, water leaks), follow each complaint through every stage, and see how each ward is performing. Officers get a desk to verify, assign and close complaints.
+Nagarika is a web-based civic issue reporting and grievance management platform that enables citizens to report public infrastructure problems, track complaint progress, and support existing complaints.
 
-Live demo: https://sahanaup13.github.io/nagarika/
+The platform provides a centralized interface for citizens and municipal officers to monitor civic issues, prioritize complaints, and improve accountability in public service delivery.
 
-This is a community project prototype. It runs fully in the browser with no backend. Complaints you file stay in your own browser. Items tagged Sample are placeholder data for the demo.
+---
 
-Table of contents
-Problem statement
-Proposed solution
-Key features
-System architecture
-Complaint lifecycle
-How priority and target dates work
-Data model
-Project structure
-Tech stack
-Run locally
-Deploy on GitHub Pages
-Limitations
-Future scope
-Author
-Problem statement
+## 📌 1. Project Overview
 
-Citizens face everyday civic problems such as damaged roads, failed streetlights, clogged drains and uncollected garbage. Reporting them today is slow and unclear:
+In many communities, citizens face difficulties reporting everyday civic problems such as:
 
-There is no single, simple place to file a complaint.
-After filing, the citizen gets no complaint ID and cannot see what happened next.
-The same problem is reported many times, while nobody can see which issues are most urgent or how many people are affected.
-Complaints reach the wrong department, or sit with no target date.
-Officers have no clear view of what is open, overdue or most important.
-There is no public view of ward-wise performance, so there is little accountability.
-Proposed solution
+- Damaged roads and potholes.
+- Non-functional streetlights.
+- Blocked drainage systems.
+- Improper garbage collection.
+- Water leakage and supply problems.
+- Other public infrastructure issues.
 
-Nagarika gives citizens and officers one shared, transparent system:
+Traditional complaint systems often lack transparency, proper tracking, and public visibility.
 
-A short complaint form that takes about a minute and routes the issue to the right department automatically.
-A complaint ID issued instantly, so the citizen can track the issue through every stage with a time and a note for each update.
-A public board where every complaint is visible, with charts by issue type and by ward, so progress is visible to everyone.
-Duplicate awareness: before submitting, the citizen sees similar open complaints in the same ward and can support one instead of filing another. Support counts help officers see what matters most.
-An officer desk that ranks open complaints by priority, flags those past their target date, and lets officers update status with a note.
-Key features
+**Nagarika addresses these challenges by providing a digital platform where citizens can submit complaints, receive unique complaint IDs, monitor progress, and view community-wide civic issues.**
 
-Citizen side
+### 🎯 Main Objectives
 
-5-step complaint form: issue type, title and description, ward and landmark, urgency, optional photo and optional name.
-Anonymous reporting (name is optional).
-Photo upload, resized in the browser before it is saved.
-Department and target fix time are shown before submitting.
-Similar open complaints in the same ward and category are suggested, with a Support button.
-Instant complaint ID in the format NGR-<year>-<number>.
-Tracking page with a stage stepper and a full timeline of timestamped notes.
-Public board with search, filters (issue type, ward, status), sorting (newest, most supported, oldest open, highest priority) and bar charts split into open and closed.
+1. Simplify civic issue reporting.
+2. Improve transparency in complaint management.
+3. Enable citizens to track complaints.
+4. Help authorities identify high-priority issues.
+5. Encourage community participation through complaint support.
+6. Monitor departmental performance through public dashboards.
 
-Officer side (demo mode, no sign-in)
+---
 
-Department overview showing open and overdue counts.
-Work list filtered by status and ward.
-Status updates with a note, reflected immediately on the board and tracking page.
-Automatic priority label: Urgent, Soon or Routine.
+## ✨ 2. Key Features
 
-General
+### 👤 A. Citizen Complaint Registration
 
-Works on phones and desktops.
-Form errors announced to screen readers, labelled inputs and a live toast region.
-Kannada name displayed in the header (Noto Sans Kannada).
-Reset demo data button in the footer.
-System architecture
+- Submit civic complaints through an interactive form.
+- Select complaint categories.
+- Specify ward and nearby landmarks.
+- Choose urgency levels.
+- Attach supporting photographs.
+- Option to submit anonymously.
+- Receive a unique complaint ID.
 
-Nagarika is a static single-page application. All logic runs in the browser. The browser's localStorage plays the role of the database.
+### 🔍 B. Complaint Tracking
 
-Browser (client side only)
-Users
-script.js
-fonts
-serves files
-Citizen
-Officer
-index.html4 views: Report, Track,Public board, Officer desk
-style.csslayout, theme, responsive
-Hash router#report #track #board#officer
-Form validationand photo resizing
-Business logicrouting, target dates,priority,similar-complaint check
-Renderersstepper, timeline, charts,lists
-localStoragenagarika.v1 : complaintsnagarika.mine : my IDsnagarika.voted : my supportvotes
-Google Fonts(only external call)
-GitHub Pagesstatic hosting
+- Track complaints using unique complaint IDs.
+- View current complaint status.
+- Monitor the complaint lifecycle.
+- View department assignments.
+- Check estimated resolution deadlines.
+- Access previous status updates and timestamps.
 
-Layers at a glance
+### 📊 C. Public Dashboard
 
-Layer	What it does	Where it lives
-Presentation	Page structure and styling	index.html, style.css
-Application logic	Routing between views, validation, priority and target-date rules, rendering	script.js
-Data	Complaints, the user's own complaint IDs and support votes	Browser localStorage
-Hosting	Serves the static files	GitHub Pages
-Complaint lifecycle
-invalid or duplicate
-cannot be actioned
-Citizen files complaint
-SubmittedID issued
-Verifiedward officer checks
-In progresscrew assigned
-Resolvedclosing note logged
-Rejected
+- View all registered complaints.
+- Visualize complaints by category.
+- Analyze complaints by ward.
+- Filter complaints by status and category.
+- Search using complaint IDs, titles, and locations.
+- Sort complaints by priority, age, and community support.
 
-Every change adds an entry to the complaint's history (status, time, note), which is what the tracking timeline shows.
+### 👍 D. Community Support System
 
-How priority and target dates work
+- Citizens can support existing complaints.
+- Similar complaints from the same ward are displayed.
+- Community support contributes to complaint prioritization.
+- Helps reduce duplicate reporting.
 
-Department routing and base target time
+### 🏢 E. Municipal Officer Dashboard
 
-Issue	Department	Base target (days)
-Pothole or road damage	Roads & Infrastructure	7
-Streetlight failure	Street Lighting	3
-Drainage problem	Drainage & Sewerage	5
-Garbage or waste	Solid Waste Management	2
-Water leakage or supply	Water Supply Board	2
-Other civic issue	Ward Office	7
+- View registered complaints.
+- Filter complaints by ward and status.
+- Monitor departmental workloads.
+- Identify overdue complaints.
+- Update complaint statuses.
+- Add progress notes.
+- Record resolution or rejection reasons.
 
-Urgency adjusts the target time
+### ⏱️ F. Priority & SLA Management
 
-Urgency	Meaning	Multiplier
-Low	A nuisance	1.5 x
-Medium	Affects daily use	1 x
-High	Safety risk	0.5 x
+The system calculates target resolution periods based on complaint categories and urgency.
 
-target days = max(1, round(base days x multiplier)), counted from the day of filing. A complaint is overdue once that date passes while it is still open.
+| Complaint Category | Normal Target |
+|---|---:|
+| Pothole / Road Damage | 7 days |
+| Streetlight Failure | 3 days |
+| Drainage Problem | 5 days |
+| Garbage / Waste | 2 days |
+| Water Supply | 2 days |
+| Other Issues | 7 days |
 
-Priority score (used by the officer desk and the "Highest priority" sort)
+High-urgency complaints receive shorter target periods.
 
-score = urgency weight x 10  +  supporters  +  age in days x 2  +  15 (if overdue)
+The dashboard also identifies overdue complaints.
 
-Urgency weights are Low 1, Medium 2, High 3. Labels: score 55 or more is Urgent, 32 or more is Soon, anything lower is Routine.
+---
 
-Data model
+## 🛠️ 3. Technologies Used
 
-Each complaint is one object stored in an array under the nagarika.v1 key.
+| Technology | Purpose |
+|---|---|
+| HTML5 | Website structure |
+| CSS3 | Styling and responsive interface |
+| JavaScript | Application logic and interactivity |
+| LocalStorage API | Browser-based data persistence |
+| SVG | Icons and interface graphics |
+| Google Fonts | Typography |
 
-Field	Description
-id	Complaint ID, e.g. NGR-2026-0005
-cat	Issue type: pothole, light, drain, waste, water, other
-title, desc	Short title (max 80 chars) and description (max 500 chars)
-ward, landmark	Ward from the list and a free-text landmark
-urg	low, med or high
-status	submitted, verified, progress, resolved or rejected
-votes	Number of citizens supporting the complaint
-created	Creation timestamp
-history	List of { s: status, at: timestamp, note } entries
-photo	Optional resized image stored as a data URL
-name	Optional reporter name (blank means anonymous)
+### Frontend Architecture
 
-Other keys: nagarika.mine (IDs filed from this browser) and nagarika.voted (complaints this browser has supported).
+- HTML handles the structure and content.
+- CSS manages layouts, responsive design, themes, and visual components.
+- JavaScript handles complaint registration, validation, tracking, filtering, voting, priority calculations, and status updates.
+- LocalStorage maintains application data within the browser.
 
-Project structure
+---
+
+# 🏗️ 4. System Architecture
+
+Nagarika follows a modular frontend architecture.
+
+The application consists of four primary user-facing modules:
+
+1. Citizen Complaint Module
+2. Complaint Tracking Module
+3. Public Dashboard Module
+4. Municipal Officer Module
+
+All modules interact with a shared JavaScript application state and browser-based storage.
+
+### High-Level Architecture Diagram
+
+```mermaid
+flowchart TD
+    A[Users] --> B[Nagarika Web Application]
+
+    B --> C[Citizen Module]
+    B --> D[Complaint Tracking Module]
+    B --> E[Public Dashboard]
+    B --> F[Officer Dashboard]
+
+    C --> G[JavaScript Application Logic]
+    D --> G
+    E --> G
+    F --> G
+
+    G --> H[Validation and Processing]
+    H --> I[Priority and SLA Calculation]
+    H --> J[Complaint Status Management]
+    H --> K[Community Voting]
+
+    I --> L[Browser LocalStorage]
+    J --> L
+    K --> L
+
+    L --> M[Updated Application Data]
+
+    M --> D
+    M --> E
+    M --> F
+```
+
+**Architecture explanation:**
+
+- Users interact with the application through different modules.
+- JavaScript processes user actions and validates information.
+- The application manages complaint records and calculates priorities.
+- LocalStorage maintains the complaint information.
+- Updated information is displayed across the application modules.
+
+---
+
+# 🔄 5. Complaint Processing Workflow
+
+The complaint lifecycle follows four main stages.
+
+### Complaint Lifecycle Diagram
+
+```mermaid
+flowchart TD
+    A([Citizen Opens Nagarika]) --> B[Select Issue Category]
+    B --> C[Enter Complaint Details]
+    C --> D[Select Ward and Location]
+    D --> E[Choose Urgency]
+    E --> F[Attach Optional Photograph]
+    F --> G[Validate Complaint]
+
+    G --> H{Valid Information?}
+
+    H -->|No| C
+    H -->|Yes| I[Generate Unique Complaint ID]
+
+    I --> J[Save Complaint]
+    J --> K[Submitted]
+    K --> L[Verified]
+    L --> M[In Progress]
+    M --> N[Resolved]
+
+    K --> O[Track Complaint]
+    L --> O
+    M --> O
+    N --> O
+
+    O --> P[Display Status and History]
+```
+
+### Complaint Status Definitions
+
+| Status | Description |
+|---|---|
+| Submitted | Complaint successfully registered |
+| Verified | Complaint checked by the authority |
+| In Progress | Department is working on the issue |
+| Resolved | Issue has been addressed |
+| Rejected | Complaint closed with a reason |
+
+---
+
+# 🧩 6. Detailed Module Architecture
+
+### Module 1: Citizen Interface
+
+**Input:**
+- Issue category
+- Complaint title
+- Description
+- Ward
+- Landmark
+- Urgency
+- Optional photograph
+- Optional citizen name
+
+**Processing:**
+- Input validation
+- Complaint ID generation
+- Department identification
+- SLA calculation
+- Duplicate complaint suggestions
+
+**Output:**
+- Successful complaint registration
+- Unique complaint ID
+- Department information
+- Estimated resolution target
+
+### Module 2: Complaint Tracking
+
+**Input:** Unique complaint ID.
+
+**Processing:**
+- Search complaint records.
+- Retrieve complaint details.
+- Identify current status.
+- Calculate SLA information.
+- Retrieve complaint history.
+
+**Output:**
+- Complaint details
+- Status progress indicator
+- Timeline of updates
+- Resolution deadline
+
+### Module 3: Public Dashboard
+
+**Processing:**
+- Category-wise complaint analysis.
+- Ward-wise complaint analysis.
+- Complaint filtering.
+- Search and sorting.
+- Community support counting.
+
+**Output:**
+- Complaint statistics
+- Visual charts
+- Public complaint listings
+- Priority-based sorting
+
+### Module 4: Officer Dashboard
+
+**Processing:**
+- Display complaints.
+- Filter by ward and status.
+- Calculate departmental workload.
+- Identify overdue complaints.
+- Update complaint status.
+- Record progress notes.
+
+**Output:**
+- Updated complaint records.
+- Updated status history.
+- Departmental workload information.
+
+---
+
+# 🧠 7. Priority Calculation & SLA Logic
+
+Nagarika uses a rule-based prioritization mechanism.
+
+The priority score considers:
+
+- Complaint urgency.
+- Number of community supporters.
+- Age of the complaint.
+- Whether the complaint has exceeded its target resolution period.
+
+### Priority Formula
+
+The implemented scoring logic is:
+
+```text
+Priority Score =
+(Urgency Weight × 10)
++ Community Votes
++ (Complaint Age in Days × 2)
++ Overdue Bonus
+```
+
+Where:
+
+- Low urgency weight = 1
+- Medium urgency weight = 2
+- High urgency weight = 3
+- Overdue bonus = 15 points
+
+### Priority Classification
+
+| Priority Score | Classification |
+|---|---|
+| 55 or above | P1 – Urgent |
+| 32 to 54 | P2 – Soon |
+| Below 32 | P3 – Routine |
+
+This rule-based system helps municipal officers identify complaints requiring faster attention.
+
+**Note:** This is a rule-based priority calculation, not a machine-learning prediction model.
+
+---
+
+# 🗂️ 8. Project Directory Structure
+
+```text
 nagarika/
-├── index.html     # Page markup: header, hero and the 4 views
-│                  #   (Report, Track, Public board, Officer desk)
-├── style.css      # All styling: layout, components, responsive rules
-├── script.js      # All logic: data, rules, rendering, events
-├── README.md      # Project documentation
-└── .gitignore     # Files git should ignore
+│
+├── index.html
+│
+├── style.css
+│
+├── script.js
+│
+└── README.md
+```
 
-There is no build step, no package manager and no backend.
+### File Descriptions
 
-Tech stack
-HTML5, CSS3, vanilla JavaScript (ES5 style, no frameworks or libraries)
-Browser localStorage for persistence
-Hash-based routing (#report, #track, #board, #officer)
-Google Fonts: Barlow, Barlow Condensed, Noto Sans Kannada
-GitHub Pages for hosting
-Run locally
+**index.html**
+- Main application structure.
+- Citizen complaint registration form.
+- Complaint tracking interface.
+- Public dashboard.
+- Municipal officer interface.
 
-No installation is needed beyond a simple static server.
+**style.css**
+- Responsive layouts.
+- Navigation and dashboard styling.
+- Light and dark themes.
+- Complaint status indicators.
+- Form styling and visual components.
 
-bash
-git clone https://github.com/sahanaup13/nagarika.git
+**script.js**
+- Application initialization.
+- Complaint registration and validation.
+- Unique complaint ID generation.
+- LocalStorage management.
+- Complaint tracking.
+- Community voting.
+- SLA calculations.
+- Priority calculations.
+- Public dashboard rendering.
+- Officer status updates.
+
+**README.md**
+- Project documentation.
+- Architecture.
+- Features.
+- Installation instructions.
+- Workflow diagrams.
+
+---
+
+# 💾 9. Data Management Architecture
+
+The current prototype uses browser LocalStorage.
+
+Three primary storage keys are maintained:
+
+| Storage Key | Purpose |
+|---|---|
+| `nagarika.v1` | Stores complaint records |
+| `nagarika.mine` | Stores IDs of complaints filed in the browser |
+| `nagarika.voted` | Stores complaint IDs supported by the browser |
+
+### Complaint Data Structure
+
+A complaint record contains:
+
+```json
+{
+  "id": "NGR-2026-0001",
+  "cat": "light",
+  "title": "Streetlights not working",
+  "desc": "Streetlights are not working near the main road.",
+  "ward": "Ward 12 · Station Road",
+  "landmark": "Railway underpass",
+  "urg": "high",
+  "votes": 12,
+  "name": "Citizen",
+  "photo": null,
+  "status": "submitted",
+  "created": 1795939200000,
+  "history": [
+    {
+      "s": "submitted",
+      "at": 1795939200000,
+      "note": "Complaint received and sent to the ward office."
+    }
+  ]
+}
+```
+
+The timestamps are represented using JavaScript time values.
+
+---
+
+# 🔐 10. Security & Privacy Considerations
+
+The current implementation is a frontend demonstration.
+
+Important considerations for production deployment:
+
+- Implement secure authentication for citizens and officers.
+- Introduce role-based access control.
+- Use server-side validation.
+- Store complaint records in a secure database.
+- Protect uploaded photographs.
+- Implement secure API communication.
+- Prevent duplicate voting through server-side verification.
+- Maintain audit logs for officer actions.
+- Protect personally identifiable information.
+
+The current Officer Desk is a demonstration interface without authentication.
+
+---
+
+# 🚀 11. Installation & Execution
+
+### Prerequisites
+
+- Modern web browser.
+- Visual Studio Code (recommended).
+- Basic understanding of HTML, CSS, and JavaScript.
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/YOUR-USERNAME/nagarika.git
+```
+
+### Step 2: Navigate to the Project
+
+```bash
 cd nagarika
+```
 
-Then use either option:
+### Step 3: Open the Project
 
-bash
-# Option 1: Node.js
-npx serve .
+Open the folder using Visual Studio Code.
 
-# Option 2: Python
-python -m http.server 8000
+### Step 4: Run the Application
 
-Open the URL it prints (for example http://localhost:3000 or http://localhost:8000).
+Open `index.html` directly in your browser.
 
-Because data lives in localStorage, each address and port has its own saved data. Use the same port every time to keep your complaints.
+Alternatively, use the VS Code Live Server extension.
 
-Deploy on GitHub Pages
-Push the code to a public GitHub repository.
-Open Settings → Pages.
-Under Branch, choose main and / (root), then click Save.
-The site goes live at https://<your-username>.github.io/nagarika/.
-Limitations
-No backend or database. Data is stored per browser, so a complaint filed on one device is not visible on another.
-Officer desk has no sign-in. It is a demo; anyone can open it.
-Sample data. The starting complaints are placeholders, not real reports.
-No notifications. Citizens are not alerted when status changes; they check the tracking page.
-Photo storage. Photos are saved in localStorage, which has a small size limit (about 5 MB), so many large photos can fill it.
-Fonts need internet. Without a connection, system fonts are used.
-Not an official government system.
-Future scope
-Backend and database (for example Node.js with PostgreSQL, or Firebase) so complaints are shared across all devices.
-Real authentication with separate citizen, ward officer and admin roles.
-Map view and GPS pin-drop for exact complaint location.
-SMS, email or WhatsApp updates when status changes.
-Full Kannada and English interface.
-Photo storage on cloud storage instead of localStorage.
-Before and after photos from the crew when closing a complaint.
-Analytics dashboard: average resolution time per department and ward.
-Automatic escalation of complaints that stay overdue.
-Author
+**No backend server or database installation is required for the current prototype.**
 
-Sahana (@sahanaup13)
+---
+
+# 🔮 12. Future Enhancements
+
+The following features are proposed for future development.
+
+| Enhancement | Purpose |
+|---|---|
+| Backend Integration | Centralized complaint management |
+| Database Integration | Persistent multi-user data storage |
+| User Authentication | Secure citizen and officer accounts |
+| GPS Integration | Accurate civic issue locations |
+| AI-Based Categorization | Automatically classify complaints |
+| Image Analysis | Assist in identifying visible civic damage |
+| Advanced Analytics | Analyze ward-wise civic performance |
+| Notification System | Send complaint status updates |
+| Multilingual Support | Support regional languages |
+| Mobile Application | Improve accessibility |
+| Duplicate Detection | Identify similar complaints across locations |
+| Government API Integration | Enable real-world departmental workflows |
+
+### Proposed Future Technology Stack
+
+- Frontend: HTML, CSS, JavaScript / React
+- Backend: Python / Django REST Framework
+- Database: PostgreSQL
+- Authentication: Secure session or token-based authentication
+- Maps: Google Maps API / OpenStreetMap
+- AI: Python-based machine learning models
+- Notifications: Email / SMS integration
+
+These are proposed enhancements and are not part of the current implementation.
+
+---
+
+# 🌍 13. Expected Impact
+
+Nagarika aims to contribute to:
+
+- Better communication between citizens and authorities.
+- Improved visibility of civic problems.
+- Faster identification of urgent issues.
+- Reduced duplicate complaint submissions.
+- Greater public participation.
+- Improved accountability in municipal administration.
+
+---
+
+# 🎯 14. Project Vision
+
+**Nagarika is built around one simple idea: Every citizen deserves a voice, and every civic issue deserves visibility.**
+
+By bringing complaint reporting, community participation, transparent tracking, and administrative monitoring into one platform, Nagarika aims to create a more responsive and accountable civic ecosystem.
+
+---
+
+## 👩‍💻 15. Developer
+
+**Project Name:** Nagarika  
+**Project Category:** Civic Technology / Smart City Solution  
+**Project Type:** Web Application Prototype  
+**Domain:** Public Grievance Management
+
+---
+
+## 📜 License
+
+This project is developed for educational and demonstration purposes.
+
+A suitable open-source license can be added when the repository is published.
